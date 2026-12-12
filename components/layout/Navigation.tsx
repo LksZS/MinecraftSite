@@ -13,6 +13,21 @@ export default function Navigation() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const active = NAV_ITEMS.find((n) => n.href === pathname) ?? NAV_ITEMS[0];
+  const [player, setPlayer] = useState<string>("");
+
+  // the title screen stores a player name; show it where "Log in" sits
+  useEffect(() => {
+    const read = () => {
+      try {
+        setPlayer(window.localStorage.getItem("btb:player") ?? window.sessionStorage.getItem("btb:player") ?? "");
+      } catch {
+        setPlayer("");
+      }
+    };
+    read();
+    window.addEventListener("focus", read);
+    return () => window.removeEventListener("focus", read);
+  }, [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -76,6 +91,15 @@ export default function Navigation() {
             <span className="hidden font-display text-[10px] tracking-[0.2em] text-white/35 md:block">
               {active.index} / 05 — {active.label.toUpperCase()}
             </span>
+            <Link
+              href="/login"
+              data-cursor="link"
+              data-cursor-label="Log in"
+              className="hidden items-center gap-2 border border-white/15 px-3 py-2 font-ui text-[10px] font-semibold uppercase tracking-[0.18em] text-white/60 transition-colors hover:border-grass hover:text-grass sm:flex"
+            >
+              <span className="h-1.5 w-1.5 bg-grass" aria-hidden />
+              {player ? player : "Log in"}
+            </Link>
             <button
               onClick={() => setOpen((v) => !v)}
               data-cursor="link"
@@ -91,7 +115,7 @@ export default function Navigation() {
         </div>
       </header>
 
-      <AnimatePresence>{open && <SpatialMenu onClose={() => setOpen(false)} pathname={pathname} />}</AnimatePresence>
+      <AnimatePresence>{open && <SpatialMenu onClose={() => setOpen(false)} pathname={pathname} player={player} />}</AnimatePresence>
     </>
   );
 }
@@ -107,7 +131,7 @@ function VoxelLogo() {
   );
 }
 
-function SpatialMenu({ onClose, pathname }: { onClose: () => void; pathname: string }) {
+function SpatialMenu({ onClose, pathname, player }: { onClose: () => void; pathname: string; player: string }) {
   return (
     <motion.div
       className="fixed inset-0 z-[101] overflow-hidden bg-obsidian-deep/95 backdrop-blur-2xl"
@@ -171,9 +195,20 @@ function SpatialMenu({ onClose, pathname }: { onClose: () => void; pathname: str
                 An independent, conceptual tribute to the most influential sandbox ever made.
               </p>
             </div>
-            <div className="space-y-2">
-              <p className="mono-label">Seed</p>
-              <p className="font-display text-sm text-diamond">BEYOND-THE-BLOCK</p>
+            <div className="space-y-4">
+              <Link
+                href="/login"
+                onClick={onClose}
+                data-cursor="link"
+                className="mc-button flex w-full items-center justify-center !min-h-[38px] !text-[10px]"
+                style={{ fontFamily: 'Silkscreen, "Courier New", monospace' }}
+              >
+                {player ? `PLAYER · ${player}` : "LOG IN"}
+              </Link>
+              <div>
+                <p className="mono-label">Seed</p>
+                <p className="font-display text-sm text-diamond">BEYOND-THE-BLOCK</p>
+              </div>
             </div>
           </motion.div>
         </div>

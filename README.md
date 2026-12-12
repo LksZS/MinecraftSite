@@ -17,9 +17,15 @@ Not affiliated with Mojang or Microsoft. No commercial use.
 | `/block-lab` | A persistent 3D voxel editor. Place, erase, undo/redo, export PNG, and generate plans with the AI assistant |
 | `/creatures` | A bestiary of seven mobs with authentic hitboxes, health, damage, XP and drops |
 | `/crafting` | A working 3×3 crafting grid with six real recipes |
+| `/login` | A title-screen login shell: dirt backdrop, stone buttons, pixel font, skin picker. Local demo only — no account is created |
 | `/about` | The project's position: original work, no game assets |
 
 Easter egg: press **G** anywhere.
+
+The login screen is deliberately chrome-free (no nav, no footer) and stores the
+player name in `localStorage` (`btb:player`). The header then shows that name in
+place of "Log in". It is a pastiche of the game's title screen, not an
+authentication system: nothing is sent to a server and there is no password check.
 
 ---
 

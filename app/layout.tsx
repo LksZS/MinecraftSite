@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/manrope";
+import "@fontsource/silkscreen/400.css";
+import "@fontsource/silkscreen/700.css";
 import "./globals.css";
 import Navigation from "@/components/layout/Navigation";
 import Footer from "@/components/layout/Footer";
@@ -11,6 +13,7 @@ import TexturePackBoot from "@/components/layout/TexturePackBoot";
 import SmoothScroll from "@/components/layout/SmoothScroll";
 import Preloader from "@/components/layout/Preloader";
 import { PageTransition } from "@/components/layout/PageTransition";
+import ChromeGate from "@/components/layout/ChromeGate";
 
 export const metadata: Metadata = {
   title: {
@@ -40,14 +43,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className="antialiased" suppressHydrationWarning>
       <body className="min-h-screen bg-obsidian text-bone">
-        <SmoothScroll />
-        <Preloader />
+        <ChromeGate kind="chrome">
+          <SmoothScroll />
+          <Preloader />
+          <EasterEgg />
+          <TexturePackBoot />
+          <Navigation />
+        </ChromeGate>
         <Cursor />
-        <EasterEgg />
-        <TexturePackBoot />
-        <Navigation />
         <PageTransition>{children}</PageTransition>
-        <Footer />
+        <ChromeGate kind="footer">
+          <Footer />
+        </ChromeGate>
       </body>
     </html>
   );

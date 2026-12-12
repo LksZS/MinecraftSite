@@ -3,7 +3,7 @@
 ```
 app/                 routes (App Router) + /api/ai-build
 components/
-  layout/            navigation, preloader, cursor, page transition, easter egg, texture-pack boot
+  layout/            navigation, preloader, cursor, page transition, easter egg, texture-pack boot, chrome gate
   ui/                heading, magnetic button, WebGL fallback
   sections/          homepage narrative sections
   lab/               voxel editor, AI assistant, starter build
@@ -67,6 +67,24 @@ validates it with Zod (`lib/ai/schema.ts`). With no key configured it serves
 `lib/ai/demo.ts`, a deterministic three.js-driven castle plan, so the demo works
 offline. The editor frames the generated plan by computing its bounds and
 choosing a camera direction that keeps the whole build in frustum.
+
+## The login route
+
+`app/login/` is a self-contained title-screen pastiche that opts out of the site
+chrome. `components/layout/ChromeGate.tsx` reads the pathname and unmounts the
+navigation, preloader and footer for `/login`, so the screen owns the viewport.
+
+Everything is CSS + a canvas-generated dirt tile (`app/login/pixel.ts`):
+
+- `dirtTile` / `stoneTile` → 16×16 data-URLs, `image-rendering: pixelated`
+- `.mc-panel`, `.mc-field`, `.mc-button` in `globals.css` — the bevel is two
+  inset box-shadows, light top-left over dark bottom-right
+- text uses Silkscreen (OFL) rather than the game's font, and every line carries
+  a hard 2px black text-shadow
+- skins are generated 8×8 faces, not assets
+
+The form validates locally and then writes `btb:player` to localStorage (or
+sessionStorage when "remember me" is off). No network call, no auth.
 
 ## Motion
 
