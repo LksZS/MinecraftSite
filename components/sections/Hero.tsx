@@ -65,9 +65,9 @@ export default function Hero() {
                 initial={{ opacity: 0, y: 34, filter: "blur(14px)" }}
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 transition={{ delay: 0.9, duration: 1.25, ease: [0.16, 1, 0.3, 1] }}
-                className="relative"
+                className="relative w-[min(86vw,980px)]"
               >
-                <WordMark text="MINECRAFT" scale={10} depth={5} className="mc-wordmark" />
+                <WordMark text="MINECRAFT" scale={10} depth={5} fluid className="mc-wordmark w-full" />
                 <span className="mc-blade" aria-hidden />
               </motion.div>
 

@@ -43,6 +43,8 @@ type WordMarkProps = {
   shadow?: boolean;
   /** stroke thickness in native pixels; 2 matches the logo's weight */
   weight?: number;
+  /** fill the parent's width instead of using the intrinsic size */
+  fluid?: boolean;
 };
 
 type Art = { url: string; width: number; height: number };
@@ -54,6 +56,7 @@ export default function WordMark({
   depth = 4,
   shadow = true,
   weight = 2,
+  fluid = false,
 }: WordMarkProps) {
   // Drawn on a canvas, so it only exists on the client. The server renders a
   // box of exactly the same size, which keeps hydration pristine.
@@ -69,8 +72,12 @@ export default function WordMark({
       aria-label={text}
       className={`inline-block select-none ${className}`}
       style={{
-        width: art.width,
-        height: art.height,
+        // the art is a single PNG; `fluid` lets it scale to its container
+        // without ever distorting, while `width` fixes the canvas size
+        width: fluid ? "100%" : art.width,
+        height: fluid ? "auto" : art.height,
+        aspectRatio: fluid ? `${art.width} / ${art.height}` : undefined,
+        display: "block",
         backgroundImage: art.url ? `url(${art.url})` : undefined,
         backgroundSize: "100% 100%",
         imageRendering: "pixelated",
