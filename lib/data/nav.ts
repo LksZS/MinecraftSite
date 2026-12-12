@@ -3,13 +3,23 @@ export interface NavItem {
   label: string;
   href: string;
   index: string;
+  /** one-line description used by the spatial menu and the footer */
+  note?: string;
 }
 
+/**
+ * The site's seven chapters, in the order the brief sets them:
+ * MINECRAFT · EXPLORE · CREATE · SURVIVE · MARKETPLACE · COMMUNITY · GET MINECRAFT
+ */
 export const NAV_ITEMS: NavItem[] = [
-  { id: "home", label: "Home", href: "/", index: "00" },
-  { id: "worlds", label: "Worlds", href: "/worlds", index: "01" },
-  { id: "block-lab", label: "Block Lab", href: "/block-lab", index: "02" },
-  { id: "creatures", label: "Creatures", href: "/creatures", index: "03" },
-  { id: "crafting", label: "Crafting", href: "/crafting", index: "04" },
-  { id: "about", label: "About", href: "/about", index: "05" },
+  { id: "home", label: "Minecraft", href: "/", index: "01", note: "The game, the world, the idea" },
+  { id: "explore", label: "Explore", href: "/explore", index: "02", note: "Overworld, Nether, End" },
+  { id: "create", label: "Create", href: "/create", index: "03", note: "Build block by block" },
+  { id: "survive", label: "Survive", href: "/survive", index: "04", note: "Mobs, crafting, the night" },
+  { id: "marketplace", label: "Marketplace", href: "/marketplace", index: "05", note: "Community-made worlds" },
+  { id: "community", label: "Community", href: "/community", index: "06", note: "What players build together" },
+  { id: "get", label: "Get Minecraft", href: "/get", index: "07", note: "Editions and platforms" },
 ];
+
+/** The four chapters that go in the top bar; the rest live in the menu. */
+export const PRIMARY_NAV = NAV_ITEMS.filter((n) => ["explore", "create", "survive", "marketplace"].includes(n.id));

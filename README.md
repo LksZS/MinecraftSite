@@ -1,31 +1,40 @@
-# Beyond the Block
+# Minecraft — Independent Interactive Experience
 
-An interactive, fan-made showcase for a voxel sandbox game. Everything you see is
-original and authored in code — the block textures, the mob models, the world
-generators, the audio-free ambience. Nothing is imported from the game.
+An independent, fan-made interactive experience built around **Minecraft** — the
+worlds, the building, the creatures and the community. Everything you see is
+authored in code: block textures, mob models, world generators, the pixel
+wordmark, all of it. No game files are redistributed.
 
-Not affiliated with Mojang or Microsoft. No commercial use.
+Not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of
+Mojang Synergies AB. Non-commercial.
 
 ---
 
 ## What's inside
 
-| Route | What it does |
-| --- | --- |
-| `/` | Hero scene: a floating island built from real 16×16 textures, pointer-parallax camera, scroll-to-dive, orbiting props |
-| `/worlds` | Five biomes as scrollable dioramas, each with its own block palette and atmosphere |
-| `/block-lab` | A persistent 3D voxel editor. Place, erase, undo/redo, export PNG, and generate plans with the AI assistant |
-| `/creatures` | A bestiary of seven mobs with authentic hitboxes, health, damage, XP and drops |
-| `/crafting` | A working 3×3 crafting grid with six real recipes |
-| `/login` | A title-screen login shell: dirt backdrop, stone buttons, pixel font, skin picker. Local demo only — no account is created |
-| `/about` | The project's position: original work, no game assets |
+| Route | Chapter | What it does |
+| --- | --- | --- |
+| `/` | **Minecraft** | The wordmark over a living voxel island; pointer-parallax camera, scroll-to-dive, then the seven chapters |
+| `/explore` | **Explore** | Overworld, Nether and End as full-bleed 3D stages, plus the biomes in between |
+| `/create` | **Create** | A persistent block editor with real materials, PNG export, and the experimental build assistant |
+| `/survive` | **Survive** | Seven mobs at real proportions with vanilla hitbox/health/damage/drop data, and a working 3×3 crafting grid |
+| `/marketplace` | **Marketplace** | What Marketplace content *is*, described; all commerce routed to official channels |
+| `/community` | **Community** | Servers, mega-builds, redstone, modding — with the numbers that frame them |
+| `/get` | **Get Minecraft** | Editions and platforms, linking to the official stores |
+| `/login` | — | Title-screen login shell: dirt backdrop, stone buttons, pixel type, skin picker. Local only |
 
-Easter egg: press **G** anywhere.
+`/login` is chrome-free (no nav, no footer) and stores the player name in
+`localStorage` (`btb:player`); the header then shows that name in place of
+"Log in". It is a pastiche of the game's title screen, not an authentication
+system: nothing is sent to a server and there is no password check.
 
-The login screen is deliberately chrome-free (no nav, no footer) and stores the
-player name in `localStorage` (`btb:player`). The header then shows that name in
-place of "Log in". It is a pastiche of the game's title screen, not an
-authentication system: nothing is sent to a server and there is no password check.
+## The wordmark
+
+`components/brand/WordMark.tsx` draws the name from 5×7 bitmaps on a canvas —
+2×2 per source pixel, with a block extrusion and a hard drop shadow — because
+the site should read unmistakably as Minecraft without redistributing the
+trademark artwork. It sizes itself from the output pixels, so the same component
+serves the 24px header mark and the hero lockup.
 
 ---
 

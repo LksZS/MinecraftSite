@@ -13,7 +13,7 @@ import { parseModelOutput, type BuildPlanResponse } from "@/lib/ai/schema";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SYSTEM_PROMPT = `You are the AI Build Assistant for "BEYOND THE BLOCK", a voxel world experience.
+const SYSTEM_PROMPT = `You are the AI Build Assistant for an independent Minecraft fan project — a browser-based voxel world experience. You are not an official Minecraft feature.
 You turn natural-language requests into a buildable voxel structure.
 
 Rules:

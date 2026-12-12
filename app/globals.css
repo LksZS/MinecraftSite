@@ -558,3 +558,52 @@ body {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   WORDMARK
+   The Minecraft lockup is drawn as pixels (no bitmap of the logo is shipped).
+   A soft grass glow sits under it so the type separates from the terrain.
+--------------------------------------------------------------------------- */
+.mc-wordmark {
+  filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.55));
+  animation: mc-wordmark-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes mc-wordmark-in {
+  from {
+    transform: translateY(12px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* the thin grass highlight that sweeps the wordmark once, on load */
+.mc-blade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(100deg, transparent 42%, rgba(160, 240, 120, 0.35) 50%, transparent 58%);
+  background-size: 260% 100%;
+  animation: mc-blade 2.4s ease-out 1.9s both;
+  mix-blend-mode: screen;
+}
+@keyframes mc-blade {
+  from {
+    background-position: 180% 0;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    background-position: -60% 0;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc-wordmark,
+  .mc-blade {
+    animation: none;
+  }
+}

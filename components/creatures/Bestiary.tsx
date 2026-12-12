@@ -205,7 +205,7 @@ export default function Bestiary({ embedded = false }: { embedded?: boolean }) {
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
             index="03"
-            eyebrow="Mob Creatures"
+            eyebrow="Mobs"
             title={
               <>
                 Seven specimens.
@@ -216,8 +216,8 @@ export default function Bestiary({ embedded = false }: { embedded?: boolean }) {
             accent="diamond"
           />
           <p className="max-w-[360px] font-body text-[14px] leading-relaxed text-white/50">
-            Each model is original geometry authored in code — proportions, palette and idle
-            behaviour reconstructed from the creature&apos;s archetype, not imported from the game.
+            Seven of the game&apos;s best-known mobs, built from boxes at their real proportions.
+            Hitbox, health, damage, XP and drops are the actual values from the game.
           </p>
         </div>
       </div>

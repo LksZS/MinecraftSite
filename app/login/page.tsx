@@ -3,7 +3,7 @@ import LoginClient from "./LoginClient";
 
 export const metadata: Metadata = {
   title: "Log in",
-  description: "Enter Beyond the Block — a local fan-made voxel session.",
+  description: "A local fan-made Minecraft session — no account, nothing sent anywhere.",
   robots: { index: false, follow: false },
 };
 

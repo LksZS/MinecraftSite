@@ -228,7 +228,7 @@ export default function LoginPage() {
         {/* logo: the wordmark, with the splash riding its shoulder */}
         <div className="relative mb-7 w-full text-center">
           <h1 className="mc-logo mx-auto inline-block whitespace-nowrap text-[clamp(20px,5vw,38px)] leading-none tracking-[-0.01em]">
-            BEYOND THE BLOCK
+            MINECRAFT
           </h1>
           <p className="mc-shadow mt-2 text-[10px] tracking-[0.18em] text-[#c9c9c9]">EXPLORE · CREATE · DISCOVER</p>
           {splash && (
@@ -435,7 +435,7 @@ export default function LoginPage() {
       </Link>
 
       <p className="mc-shadow pointer-events-none fixed bottom-2 right-3 text-[10px] text-[#e0e0e0]/80">
-        Beyond the Block 1.0
+        Minecraft · independent concept
       </p>
     </main>
   );

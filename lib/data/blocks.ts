@@ -1,6 +1,6 @@
 /**
  * Material definitions for the Block Lab & voxel engine.
- * Colors are sRGB hex values designed for the BEYOND THE BLOCK palette.
+ * Colors are sRGB hex values sampled from the game's own block palette.
  */
 
 export type BlockType =

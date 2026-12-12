@@ -17,19 +17,20 @@ import ChromeGate from "@/components/layout/ChromeGate";
 
 export const metadata: Metadata = {
   title: {
-    default: "BEYOND THE BLOCK — Explore. Create. Discover.",
-    template: "%s — BEYOND THE BLOCK",
+    default: "Minecraft — An Independent Interactive Experience",
+    template: "%s — Minecraft · Independent Concept",
   },
   description:
-    "An immersive, independent interactive experience set in a voxel universe. Explore five biomes, build in the Block Lab, meet the creatures, craft, and create — all in your browser.",
-  applicationName: "Beyond The Block",
-  keywords: ["Minecraft", "voxel", "WebGL", "interactive", "Three.js", "concept"],
-  authors: [{ name: "Beyond The Block" }],
+    "A fan-made, interactive exploration of Minecraft: the worlds, the ways you build, the creatures, the community. An independent concept project, not affiliated with Mojang or Microsoft.",
+  applicationName: "Minecraft · Independent Concept",
+  keywords: ["Minecraft", "voxel", "sandbox", "WebGL", "Three.js", "concept", "fan project"],
+  authors: [{ name: "Independent fan project" }],
   openGraph: {
-    title: "BEYOND THE BLOCK",
-    description: "A world without limits. Your imagination is the only boundary.",
+    title: "MINECRAFT — An Independent Interactive Experience",
+    description: "Explore the Overworld, the Nether and the End. Build block by block. Meet what lives there.",
     type: "website",
   },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

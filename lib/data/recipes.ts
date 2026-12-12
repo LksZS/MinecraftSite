@@ -30,10 +30,10 @@ export const RECIPES: Recipe[] = [
   {
     id: "pickaxe",
     pattern: ["xxx", ".y.", ".y."],
-    key: { x: "wood", y: "stick" },
+    key: { x: "plank", y: "stick" },
     result: "pickaxe",
     name: "Wooden Pickaxe",
-    note: "Mining, unlocked.",
+    note: "3 planks, 2 sticks — mining, unlocked.",
   },
   {
     id: "sword",
@@ -41,7 +41,7 @@ export const RECIPES: Recipe[] = [
     key: { x: "iron", y: "stick" },
     result: "sword",
     name: "Iron Sword",
-    note: "For the more hostile nights.",
+    note: "2 iron ingots, 1 stick — 6 attack damage.",
   },
   {
     id: "torch",
@@ -49,7 +49,7 @@ export const RECIPES: Recipe[] = [
     key: { x: "coal", y: "stick" },
     result: "torch",
     name: "Torch",
-    note: "Hold back the dark.",
+    note: "1 coal, 1 stick — light level 14.",
   },
   {
     id: "crafting_table",
@@ -57,7 +57,7 @@ export const RECIPES: Recipe[] = [
     key: { x: "plank" },
     result: "crafting_table",
     name: "Crafting Table",
-    note: "The world's first interface.",
+    note: "4 planks — unlocks the 3×3 grid.",
   },
   {
     id: "glass_pane",

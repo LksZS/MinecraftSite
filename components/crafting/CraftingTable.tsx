@@ -395,20 +395,20 @@ export default function CraftingExperience({ embedded = false }: { embedded?: bo
       <div className="px-[var(--gutter)] pb-12 pt-24 md:pt-32">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
           <SectionHeading
-            index="04"
-            eyebrow="Crafting Experience"
+            index="04.b"
+            eyebrow="Crafting"
             title={
               <>
-                Combine.
+                Nine slots.
                 <br />
-                <span className="text-sand">Transform.</span>
+                <span className="text-sand">One outcome.</span>
               </>
             }
             accent="sand"
           />
           <p className="max-w-[360px] font-body text-[14px] leading-relaxed text-white/50">
-            A functional 3×3 crafting grid. Drag materials in, complete a pattern, and watch the
-            workbench react. Six recipes, no shortcuts.
+            Drag materials into the 3×3 grid and complete a real pattern — planks become a
+            pickaxe, iron and sticks become a sword. Stick with it and the workbench reacts.
           </p>
         </div>
       </div>

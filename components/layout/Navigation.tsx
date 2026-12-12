@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { NAV_ITEMS } from "@/lib/data/nav";
+import { NAV_ITEMS, PRIMARY_NAV } from "@/lib/data/nav";
+import WordMark from "@/components/brand/WordMark";
 import { cn } from "@/lib/utils";
 
 /** Top navigation: fixed, minimal, with a fullscreen spatial menu. */
@@ -60,18 +61,18 @@ export default function Navigation() {
         style={{ height: "var(--nav-h)" }}
       >
         <div className="flex h-full items-center justify-between px-[var(--gutter)]">
-          <Link href="/" className="group flex items-center gap-3" data-cursor="link" aria-label="Beyond The Block home">
+          <Link href="/" className="group flex items-center gap-3" data-cursor="link" aria-label="Minecraft — home">
             <VoxelLogo />
             <div className="leading-none">
-              <span className="block font-display text-[13px] font-semibold tracking-[0.02em]">BEYOND THE BLOCK</span>
-              <span className="mt-1 block font-ui text-[8.5px] uppercase tracking-[0.3em] text-white/40">
-                Explore · Create · Discover
+              <WordMark text="MINECRAFT" scale={3} depth={2} className="transition-transform duration-500 group-hover:-translate-y-px" />
+              <span className="mt-1.5 block font-ui text-[8px] uppercase tracking-[0.3em] text-white/40">
+                Independent concept · Fan project
               </span>
             </div>
           </Link>
 
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-            {NAV_ITEMS.slice(1, 5).map((item) => (
+            {PRIMARY_NAV.map((item) => (
               <Link
                 key={item.id}
                 href={item.href}
@@ -89,7 +90,7 @@ export default function Navigation() {
 
           <div className="flex items-center gap-3">
             <span className="hidden font-display text-[10px] tracking-[0.2em] text-white/35 md:block">
-              {active.index} / 05 — {active.label.toUpperCase()}
+              {active.index} / 07 — {active.label.toUpperCase()}
             </span>
             <Link
               href="/login"
@@ -120,13 +121,17 @@ export default function Navigation() {
   );
 }
 
+/** A grass cube in isometric — the smallest recognisable unit of the world. */
 function VoxelLogo() {
   return (
-    <div className="relative h-8 w-8 shrink-0" aria-hidden>
-      <div className="absolute left-0 top-0 h-4 w-4 bg-grass transition-transform duration-500 group-hover:-translate-y-1" />
-      <div className="absolute right-0 top-0 h-4 w-4 bg-diamond transition-transform duration-500 group-hover:translate-x-1" />
-      <div className="absolute bottom-0 left-0 h-4 w-4 bg-sand transition-transform duration-500 group-hover:-translate-x-1" />
-      <div className="absolute bottom-0 right-0 h-4 w-4 border border-white/20 bg-obsidian-soft transition-transform duration-500 group-hover:translate-y-1" />
+    <div className="relative h-8 w-8 shrink-0 transition-transform duration-500 group-hover:-rotate-3" aria-hidden>
+      <div
+        className="absolute left-1/2 top-0 h-[7px] w-6 -translate-x-1/2"
+        style={{ background: "#79c05a", clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)" }}
+      />
+      <div className="absolute left-0 top-[7px] h-[13px] w-3" style={{ background: "#8b6547" }} />
+      <div className="absolute right-0 top-[7px] h-[13px] w-3" style={{ background: "#6b4c2c" }} />
+      <div className="absolute left-1/2 top-[20px] h-[3px] w-3 -translate-x-1/2" style={{ background: "#5a3f26" }} />
     </div>
   );
 }
@@ -207,7 +212,7 @@ function SpatialMenu({ onClose, pathname, player }: { onClose: () => void; pathn
               </Link>
               <div>
                 <p className="mono-label">Seed</p>
-                <p className="font-display text-sm text-diamond">BEYOND-THE-BLOCK</p>
+                <p className="font-display text-sm text-diamond">MINECRAFT-0xB10CK</p>
               </div>
             </div>
           </motion.div>

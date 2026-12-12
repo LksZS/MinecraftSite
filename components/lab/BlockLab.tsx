@@ -123,19 +123,19 @@ export default function BlockLab() {
 
   const share = useCallback(async () => {
     const data = captureRef.current?.();
-    const text = `I built ${stats.total} blocks in BEYOND THE BLOCK — an interactive voxel world.`;
+    const text = `I built ${stats.total} blocks in this Minecraft fan project — an interactive voxel world.`;
     try {
       if (navigator.share && data) {
         const blob = await (await fetch(data)).blob();
         const file = new File([blob], "beyond-the-block.png", { type: "image/png" });
         if (navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ title: "BEYOND THE BLOCK", text, files: [file] });
+          await navigator.share({ title: "Minecraft · independent concept", text, files: [file] });
           setToast("Shared");
           return;
         }
       }
       if (navigator.share) {
-        await navigator.share({ title: "BEYOND THE BLOCK", text, url: window.location.href });
+        await navigator.share({ title: "Minecraft · independent concept", text, url: window.location.href });
         setToast("Shared");
         return;
       }

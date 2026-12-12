@@ -70,7 +70,7 @@ export default function Preloader() {
               />
             </div>
             <div className="mb-3 flex items-center justify-between">
-              <span className="mono-label">Beyond The Block</span>
+              <span className="mono-label">Minecraft · independent concept</span>
               <span className="font-display text-xs tabular-nums text-grass">{progress}%</span>
             </div>
             <div className="h-px w-full overflow-hidden bg-white/10">
