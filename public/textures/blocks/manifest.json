@@ -1,0 +1,4 @@
+{
+  "$comment": "Optional texture pack. List the blocks you provide as <block>_top.png / <block>_side.png / <block>_bottom.png in this folder, then list their ids below. See README.md.",
+  "blocks": []
+}
